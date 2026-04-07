@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Love ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: black;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  padding: 60px 20px;
+}
+
+.active {
+  display: block;
+  animation: fadeIn 1.5s;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+h1, h2, h3 {
+  animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 10px red; }
+  to { text-shadow: 0 0 25px pink; }
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 12px;
+  background: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.1); }
+}
+
+img {
+  width: 220px;
+  border-radius: 15px;
+  transition: 0.4s;
+}
+img:hover { transform: scale(1.2); }
+
+.heart {
+  position: fixed;
+  bottom: -10px;
+  animation: floatUp 5s linear infinite;
+}
+@keyframes floatUp {
+  to { transform: translateY(-800px); opacity: 0; }
+}
+
+.star {
+  position: fixed;
+  animation: sparkle 3s linear infinite;
+}
+@keyframes sparkle {
+  50% { opacity: 1; }
+}
+
+#nameScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 60px;
+  color: pink;
+  z-index: 9999;
+}
+</style>
+</head>
+
+<body>
+
+<div id="nameScreen">Swetha 💖</div>
+
+<audio id="bgMusic">
+  <source src="song.mp3">
+</audio>
+
+<div class="page active" id="page1">
+  <h1>For My Swetha 💖</h1>
+  <button onclick="startLove()">Tap to enter</button>
+</div>
+
+<div class="page" id="page2">
+  <h2>Our Memories 💕</h2>
+  <img id="slide" src="photo1.jpg">
+  <br><br>
+  <button onclick="whyLove()">Why I Love You ❤️</button>
+  <br><br>
+  <button onclick="nextPage(3)">Next ❤️</button>
+</div>
+
+<div class="page" id="page3">
+  <h2>Happy Birthday My Love 🎂</h2>
+  <p id="typing"></p>
+  <button onclick="showLove(); cakeRain(); finalMessage();">Click Me ❤️</button>
+</div>
+
+<script>
+
+// REMOVE NAME SCREEN
+setTimeout(()=>{document.getElementById("nameScreen").style.display="none";},2000);
+
+// ALERT
+window.onload=function(){
+alert("This is not just a website… 💔\nIt's every feeling I couldn't say directly… made only for you ❤️");
+}
+
+// MUSIC
+function startLove(){
+let m=document.getElementById("bgMusic");
+m.play(); m.volume=0;
+let v=0;
+let fade=setInterval(()=>{
+ if(v<1){v+=0.05;m.volume=v;}
+ else clearInterval(fade);
+},200);
+
+nextPage(2);
+}
+
+// PAGE SWITCH + FIXED TYPING
+function nextPage(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+n).classList.add("active");
+
+if(n===3){
+ document.getElementById("typing").innerHTML="";
+ i=0;
+ setTimeout(typeEffect,500);
+}
+}
+
+// SLIDESHOW
+let imgs=["photo1.jpg","photo2.jpg"];
+let idx=0;
+setInterval(()=>{
+idx=(idx+1)%imgs.length;
+document.getElementById("slide").src=imgs[idx];
+},2000);
+
+// WHY LOVE
+function whyLove(){
+let r=["Your smile 😍","Your care 🫂","Your voice 🎶","Your love 💖","Everything about you ❤️"];
+alert(r[Math.floor(Math.random()*r.length)]);
+}
+
+// FULL MESSAGE
+let text=`Iniku un birthday… aana enakku dhaan romba special day 🤭, en life la romba mukkiyamaana ponnu porandha naal dhaan iniku.
+
+Unoda ovvoru vaarthaiyum, sirippum, chinna chinna care-um… ellam enakku romba precious 💋. Nee kooda pesinaalum, summa irundhaalum… enaku oru peace feel aagum 🫂
+
+Nee eppovum ippadiye happy-aa irukkanum 😌. Nee deserve panra ellaa nalladhum kandippa varum ❤️
+
+Naan eppovum un kooda dhaan iruppen 🫂
+
+I love you more than words can explain ❤️`;
+
+let i=0;
+function typeEffect(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeEffect,30);
+}
+}
+
+// HEARTS
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart"; h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},400);
+
+// STARS
+setInterval(()=>{
+let s=document.createElement("div");
+s.className="star"; s.innerHTML="✨";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),3000);
+},500);
+
+// CAKE
+function cakeRain(){
+setInterval(()=>{
+let c=document.createElement("div");
+c.innerHTML="🎂";
+c.style.position="fixed";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-20px";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),4000);
+},300);
+}
+
+// FINAL MSG
+function finalMessage(){
+setTimeout(()=>{alert("No matter what happens… I will always choose you ❤️");},5000);
+}
+
+// LOVE
+function showLove(){
+alert("I Love You Forever ❤️🥺");
+}
+
+</script>
+
+</body>
+</html>
